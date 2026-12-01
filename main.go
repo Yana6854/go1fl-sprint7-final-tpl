@@ -42,7 +42,11 @@ func mainHandle(w http.ResponseWriter, req *http.Request) {
 		cafe = found
 	}
 	count = min(count, len(cafe))
-	answer := strings.Join(cafe[:count], ",")
+
+	// По ТЗ кафе должны разделяться запятой и пробелом (", ").
+	// В переменной answer пробела не было, поэтому strings.Split не мог разбить строку, и тесты видели одно кафе вместо нескольких.
+	// Я добавила пробел и формат ответа сошелся с тестами.
+	answer := strings.Join(cafe[:count], ", ")
 	io.WriteString(w, answer)
 }
 
